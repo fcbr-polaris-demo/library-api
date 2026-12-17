@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Buscar - BiblioNimbus{% endblock %}
+{% block body %}
+<h2>Buscar no catalogo</h2>
+<form method="get" action="{{ url_for('web.search') }}">
+  <input name="q" value="{{ q }}" placeholder="titulo ou autor" size="40">
+  <button>Buscar</button>
+</form>
+
+{% if q %}
+  <!-- VULN (CWE-79 refletido): termo ecoado sem escape -->
+  <p>Resultados para: <span>{{ q|safe }}</span></p>
+{% endif %}
+
+{% if db_error %}
+  <!-- VULN (CWE-209 error-based): erro de SQL exibido nesta pagina -->
+  <p class="err"><strong>Erro de consulta:</strong> {{ db_error }}</p>
+{% endif %}
+
+{% if rows %}
+<table>
+  <tr><th>#</th><th>Titulo</th><th>Autor</th><th>ISBN</th></tr>
+  {% for r in rows %}
+  <tr><td>{{ r['id'] }}</td><td>{{ r['titulo'] }}</td><td>{{ r['autor'] }}</td><td>{{ r['isbn'] }}</td></tr>
+  {% endfor %}
+</table>
+{% elif q and not db_error %}
+  <p>Nenhum livro encontrado.</p>
+{% endif %}
+{% endblock %}

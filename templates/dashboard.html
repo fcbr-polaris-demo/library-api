@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Painel - BiblioNimbus{% endblock %}
+{% block body %}
+<h2>Painel de {{ user['username'] }}</h2>
+<p>Papel: <strong>{{ user['role'] }}</strong> — {{ user['email'] }}</p>
+<h3>Meus emprestimos</h3>
+<table>
+  <tr><th>Livro</th><th>Retirada</th><th>Devolucao</th></tr>
+  {% for l in loans %}
+  <tr>
+    <td><a href="{{ url_for('web.book', book_id=l['book_id']) }}">Livro #{{ l['book_id'] }}</a></td>
+    <td>{{ l['retirada'] }}</td><td>{{ l['devolucao'] }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,16 @@
+# Build artifacts / deps
+bin/
+obj/
+vendor/
+.venv/
+node_modules/
+build/
+target/
+project/target/
+.gradle/
+
+# Bancos SQLite gerados em runtime
+*.db
+
+# Logs
+*.log

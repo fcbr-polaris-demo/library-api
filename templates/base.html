@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}BiblioNimbus{% endblock %}</title>
+  <style>
+    body{font-family:system-ui,sans-serif;max-width:900px;margin:0 auto;padding:1rem;color:#222}
+    header{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #2b5;padding-bottom:.5rem}
+    h1{color:#2b5;font-size:1.4rem;margin:0}
+    nav a{margin-left:.8rem;text-decoration:none;color:#2b5}
+    table{border-collapse:collapse;width:100%;margin:.6rem 0}
+    td,th{border:1px solid #ccc;padding:.4rem .6rem;text-align:left}
+    th{background:#f2f8f4}
+    .card{border:1px solid #ddd;border-radius:8px;padding:1rem;margin:.6rem 0}
+    input,button{padding:.4rem;font-size:1rem}
+    .err{color:#c00}.ok{color:#2a2}
+    footer{margin-top:2rem;border-top:1px solid #ddd;padding-top:.5rem;color:#888;font-size:.85rem}
+  </style>
+</head>
+<body>
+<header>
+  <h1><a href="{{ url_for('web.index') }}" style="text-decoration:none;color:inherit">📚 BiblioNimbus</a></h1>
+  <nav>
+    <a href="{{ url_for('web.index') }}">Catalogo</a>
+    <a href="{{ url_for('web.search', q='') }}">Buscar</a>
+    {% if user %}
+      <a href="{{ url_for('web.dashboard') }}">Painel</a>
+      <a href="{{ url_for('web.profile') }}">Perfil ({{ user['username'] }})</a>
+      <a href="{{ url_for('web.logout') }}">Sair</a>
+    {% endif %}
+  </nav>
+</header>
+{% block body %}{% endblock %}
+<footer>Sistema de biblioteca — demonstracao interna. Nao usar em producao.</footer>
+</body>
+</html>

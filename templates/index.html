@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block body %}
+<h2>Catalogo</h2>
+{% if error %}<p class="err">{{ error }}</p>{% endif %}
+{% if not user %}
+<div class="card">
+  <form method="post" action="{{ url_for('web.login') }}">
+    <strong>Entrar</strong><br>
+    <input name="username" value="demo" placeholder="usuario">
+    <input name="password" type="password" value="demo123" placeholder="senha">
+    <button>Entrar</button>
+  </form>
+</div>
+{% endif %}
+<table>
+  <tr><th>#</th><th>Titulo</th><th>Autor</th><th>ISBN</th><th>Status</th></tr>
+  {% for b in books %}
+  <tr>
+    <td>{{ b['id'] }}</td>
+    <td><a href="{{ url_for('web.book', book_id=b['id']) }}">{{ b['titulo'] }}</a></td>
+    <td>{{ b['autor'] }}</td>
+    <td>{{ b['isbn'] }}</td>
+    <td>{{ 'Disponivel' if b['disponivel'] else 'Emprestado' }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

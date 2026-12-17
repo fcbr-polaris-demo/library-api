@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Perfil - BiblioNimbus{% endblock %}
+{% block body %}
+<h2>Perfil</h2>
+{% if saved %}<p class="ok">Perfil atualizado.</p>{% endif %}
+<div class="card">
+  <form method="post" action="{{ url_for('web.profile') }}">
+    <p><strong>Usuario:</strong> {{ user['username'] }}</p>
+    <p><strong>Papel atual:</strong> {{ user['role'] }}</p>
+    <label>Email <input name="email" value="{{ user['email'] }}"></label><br><br>
+    <!-- VULN (CWE-915): campo 'role' exposto no form -> escalada de privilegio -->
+    <label>Papel <input name="role" value="{{ user['role'] }}"></label><br><br>
+    <button>Salvar</button>
+  </form>
+</div>
+{% endblock %}

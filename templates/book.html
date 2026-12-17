@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}{{ b['titulo'] }} - BiblioNimbus{% endblock %}
+{% block body %}
+<h2>{{ b['titulo'] }}</h2>
+<p><strong>Autor:</strong> {{ b['autor'] }} — <strong>ISBN:</strong> {{ b['isbn'] }}</p>
+<p>Status: {{ 'Disponivel' if b['disponivel'] else 'Emprestado' }}</p>
+
+<h3>Resenhas</h3>
+{% for rv in reviews %}
+  <!-- VULN (CWE-79 armazenado): texto renderizado sem escape -->
+  <div class="card"><strong>{{ rv['autor'] }}:</strong> {{ rv['texto']|safe }}</div>
+{% else %}
+  <p>Sem resenhas ainda.</p>
+{% endfor %}
+
+<div class="card">
+  <form method="post" action="{{ url_for('web.book', book_id=b['id']) }}">
+    <strong>Deixe uma resenha</strong><br>
+    <input name="autor" placeholder="seu nome" value="anon">
+    <input name="texto" placeholder="sua resenha" size="40">
+    <button>Enviar</button>
+  </form>
+</div>
+{% endblock %}
